@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ livro.titulo }}</title>
+</head>
+<body>
+    <h1>{{ livro.titulo }}</h1>
+
+    {% if livro.capa %}
+        <img src="{{ livro.capa.url }}" alt="{{ livro.titulo }}" width="200">
+    {% endif %}
+
+    <p><strong>ISBN:</strong> {{ livro.isbn }}</p>
+    <p><strong>Editora:</strong> {{ livro.editora.nome }}</p>
+    <p><strong>Categoria:</strong> {{ livro.categoria.nome }}</p>
+    <p><strong>Ano:</strong> {{ livro.ano_publicacao }}</p>
+    <p><strong>Páginas:</strong> {{ livro.paginas }}</p>
+    <p><strong>Preço:</strong> R$ {{ livro.preco }}</p>
+
+    <h3>Autores</h3>
+    <ul>
+        {% for autor in livro.autores.all %}
+            <li>{{ autor.nome }}</li>
+        {% empty %}
+            <li>Sem autores cadastrados.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Sinopse</h3>
+    <p>{{ livro.sinopse|default:"(Sem sinopse cadastrada.)" }}</p>
+
+    <p><a href="{% url 'livros:lista' %}">← Voltar à lista</a></p>
+</body>
+</html>
